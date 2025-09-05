@@ -35,6 +35,8 @@ public class MarsRover {
             }
         } else if (command.equals("L")) {
             direction = directions.get((directions.indexOf(direction) + 3) % 4);
+        } else if (command.equals("R")) {
+            direction = directions.get((directions.indexOf(direction) + 1) % 4);
         }
     }
 }
