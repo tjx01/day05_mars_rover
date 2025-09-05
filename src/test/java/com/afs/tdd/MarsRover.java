@@ -4,14 +4,17 @@ public class MarsRover {
     int x;
     int y;
     String direction;
+
+    static final String[] directions = {"N", "E", "S", "W"};
+
     public MarsRover(int x, int y, String direction) {
         this.x = x;
         this.y = y;
         this.direction = direction;
     }
 
-    public void move(char command) {
-        if (command == 'M') {
+    public void move(String command) {
+        if (command.equals("M")) {
             switch (direction) {
                 case "N":
                     y += 1;

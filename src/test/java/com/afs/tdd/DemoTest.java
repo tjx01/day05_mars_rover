@@ -9,7 +9,7 @@ class DemoTest {
     @Test
     public void should_return_x_1_y_2_N_when_x_1_y_1_move_N(){
         // given
-        char command = 'M';
+        String command = "M";
         // when
         MarsRover marsRover = new MarsRover(1,1,"N");
         marsRover.move(command);
@@ -23,7 +23,7 @@ class DemoTest {
     @Test
     public void should_return_x_1_y_0_S_when_x_1_y_1_move_S(){
         // given
-        char command = 'M';
+        String command = "M";
         // when
         MarsRover marsRover = new MarsRover(1,1,"S");
         marsRover.move(command);
@@ -34,4 +34,17 @@ class DemoTest {
         assertEquals(marsRoverResult.direction,marsRover.direction);
     }
 
+    @Test
+    public void should_return_x_0_y_1_W_when_x_1_y_1_move_W(){
+        // given
+        String command = "M";
+        // when
+        MarsRover marsRover = new MarsRover(1,1,"W");
+        marsRover.move(command);
+        MarsRover marsRoverResult = new MarsRover(0,1,"W");
+        // then
+        assertEquals(marsRoverResult.x,marsRover.x);
+        assertEquals(marsRoverResult.y,marsRover.y);
+        assertEquals(marsRoverResult.direction,marsRover.direction);
+    }
 }
