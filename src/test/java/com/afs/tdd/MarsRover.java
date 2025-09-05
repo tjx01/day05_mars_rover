@@ -11,10 +11,21 @@ public class MarsRover {
     }
 
     public void move(char command) {
-        if (command == 'M' && direction.equals("N")){
-            this.y++;
-        }else if (command == 'M' && direction.equals("S")){
-            this.y--;
+        if (command == 'M') {
+            switch (direction) {
+                case "N":
+                    y += 1;
+                    break;
+                case "S":
+                    y -= 1;
+                    break;
+                case "E":
+                    x += 1;
+                    break;
+                case "W":
+                    x -= 1;
+                    break;
+            }
         }
     }
 }
