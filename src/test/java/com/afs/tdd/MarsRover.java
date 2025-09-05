@@ -16,6 +16,10 @@ public class MarsRover {
         this.direction = direction;
     }
 
+    public void batchMove(List<String> commands) {
+        commands.forEach(this::move);
+    }
+
     public void move(String command) {
         DirectionEnum directionEnum = DirectionEnum.valueOf(direction);
         switch (command) {
