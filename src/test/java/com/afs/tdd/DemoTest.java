@@ -22,8 +22,18 @@ class DemoTest {
 
     @Test
     public void should_return_x_1_y_0_S_when_x_1_y_1_move_S(){
-
+        // given
+        char command = 'M';
+        // when
+        MarsRover marsRover = new MarsRover(1,1,"S");
+        marsRover.move(command);
+        MarsRover marsRoverResult = new MarsRover(1,0,"S");
+        // then
+        assertEquals(marsRoverResult.x,marsRover.x);
+        assertEquals(marsRoverResult.y,marsRover.y);
+        assertEquals(marsRoverResult.direction,marsRover.direction);
     }
+
     @Test
     public void should_return_x_0_y_1_W_when_x_1_y_1_move_W(){
 
