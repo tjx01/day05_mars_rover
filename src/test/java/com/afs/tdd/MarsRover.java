@@ -1,11 +1,15 @@
 package com.afs.tdd;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class MarsRover {
     int x;
     int y;
     String direction;
 
-    static final String[] directions = {"N", "E", "S", "W"};
+    List<String> directions = Arrays.asList("N", "E", "S", "W");
 
     public MarsRover(int x, int y, String direction) {
         this.x = x;
@@ -29,6 +33,8 @@ public class MarsRover {
                     x -= 1;
                     break;
             }
+        } else if (command.equals("L")) {
+            direction = directions.get((directions.indexOf(direction) + 3) % 4);
         }
     }
 }
