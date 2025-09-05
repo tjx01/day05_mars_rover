@@ -1,6 +1,5 @@
 package com.afs.tdd;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -41,6 +40,22 @@ public class MarsRover {
                 break;
             case "R":
                 direction = directions.get((directions.indexOf(direction) + 1) % 4);
+                break;
+            case "B":
+                switch (directionEnum) {
+                    case N:
+                        y -= 1;
+                        break;
+                    case S:
+                        y += 1;
+                        break;
+                    case E:
+                        x -= 1;
+                        break;
+                    case W:
+                        x += 1;
+                        break;
+                }
                 break;
         }
     }
