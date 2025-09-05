@@ -2,6 +2,9 @@ package com.afs.tdd;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
@@ -228,5 +231,19 @@ class DemoTest {
         assertEquals(marsRoverResult.x, marsRover.x);
         assertEquals(marsRoverResult.y, marsRover.y);
         assertEquals(marsRoverResult.direction, marsRover.direction);
+    }
+
+    @Test
+    public void should_return_x_3_y_1_E_when_x_1_y_1_batch_N(){
+        // given
+        List<String> commands = Arrays.asList("R","M","M");
+        // when
+        MarsRover marsRover = new MarsRover(1,1,"N");
+        marsRover.batchMove(commands);
+        MarsRover marsRoverResult = new MarsRover(3,1,"E");
+        // then
+        assertEquals(marsRoverResult.x,marsRover.x);
+        assertEquals(marsRoverResult.y,marsRover.y);
+        assertEquals(marsRoverResult.direction,marsRover.direction);
     }
 }
