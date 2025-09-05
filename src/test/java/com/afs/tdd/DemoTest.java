@@ -201,4 +201,18 @@ class DemoTest {
         assertEquals(marsRoverResult.y, marsRover.y);
         assertEquals(marsRoverResult.direction, marsRover.direction);
     }
+
+    @Test
+    public void should_return_x_2_y_1_W_when_x_1_y_1_back_W() {
+        // given
+        String command = "B";
+        // when
+        MarsRover marsRover = new MarsRover(1, 1, "W");
+        marsRover.move(command);
+        MarsRover marsRoverResult = new MarsRover(2, 1, "W");
+        // then
+        assertEquals(marsRoverResult.x, marsRover.x);
+        assertEquals(marsRoverResult.y, marsRover.y);
+        assertEquals(marsRoverResult.direction, marsRover.direction);
+    }
 }
