@@ -90,4 +90,18 @@ class DemoTest {
         assertEquals(marsRoverResult.direction,marsRover.direction);
     }
 
+    @Test
+    public void should_return_x_1_y_1_E_when_x_1_y_1_left_S(){
+        // given
+        String command = "L";
+        // when
+        MarsRover marsRover = new MarsRover(1,1,"S");
+        marsRover.move(command);
+        MarsRover marsRoverResult = new MarsRover(1,1,"E");
+        // then
+        assertEquals(marsRoverResult.x,marsRover.x);
+        assertEquals(marsRoverResult.y,marsRover.y);
+        assertEquals(marsRoverResult.direction,marsRover.direction);
+    }
+
 }
